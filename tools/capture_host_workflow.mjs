@@ -57,7 +57,7 @@ try {
     await page.screenshot({ path: file, fullPage: true });
     captures.push({ filename, description, sha256: createHash("sha256").update(await readFile(file)).digest("hex") });
   };
-  await page.goto(origin + "/settings?section=plugins");
+  await page.goto(origin + "/settings/administration/plugins");
   const plugin = page.locator("article.plugin").filter({ has: page.getByRole("heading", { name: /^Jellyfin Media Sync(?: \(Demo\))?$/ }) });
   await plugin.getByText("running", { exact: true }).waitFor();
   await capture("installed-plugin.png", "Authenticated installed Jellyfin predecessor after denying a newly requested update scope.");
