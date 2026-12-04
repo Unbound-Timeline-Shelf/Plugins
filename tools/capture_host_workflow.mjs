@@ -59,7 +59,7 @@ try {
   };
   await page.goto(origin + "/settings/administration/plugins");
   const plugin = page.locator("article.plugin").filter({ has: page.getByRole("heading", { name: /^Jellyfin Media Sync(?: \(Demo\))?$/ }) });
-  await plugin.getByText("running", { exact: true }).waitFor();
+  await plugin.getByText(/^running$/i).waitFor();
   await capture("installed-plugin.png", "Authenticated installed Jellyfin predecessor after denying a newly requested update scope.");
   const acquisitionLabel = await page.getByRole("button", { name: "Install package or URL", exact: true }).count() ? "Install package or URL" : "Install a plugin";
   await page.getByRole("button", { name: acquisitionLabel, exact: true }).click();
