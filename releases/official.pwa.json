@@ -1187,6 +1187,105 @@
         "offline"
       ],
       "version": "0.0.14"
+    },
+    {
+      "automatic_update": true,
+      "build": {
+        "builder": "tools/build_packages.py",
+        "contract_revision": "c50e6d0cc08e4649371def34bbef80f5e226e324",
+        "legacy": false,
+        "source_commit": "fd2a77368ad5b4bec636b2799a32f287a7075508",
+        "source_committed_at": "2026-12-04T14:47:05Z",
+        "source_digest": "7883f98b50b5ae1be5f13fa5e32c50477e0c8b566054fa91e9ea51ea70be5323",
+        "source_path": "official/pwa",
+        "version_bump": "patch"
+      },
+      "icon": {
+        "path": "pwa/pwa-icon.svg",
+        "sha256": "33d30871e87f333c9ccef6618c6783424481f354f6b6c09ef8dec9c0d209963a"
+      },
+      "lifecycle": "published",
+      "lifecycle_stages": [
+        "source",
+        "validated",
+        "built",
+        "catalogued",
+        "published",
+        "downloadable"
+      ],
+      "manifest": {
+        "api_contract_version": "1.1.0",
+        "application_version_range": ">=0.0.1",
+        "automatic_update": true,
+        "capabilities": [
+          {
+            "name": "frontend.pwa",
+            "version": 1
+          }
+        ],
+        "dependencies": [],
+        "description": "Install the complete Unnamed Tracking web application with safe offline reconnect guidance.",
+        "entrypoint": "plugin:main",
+        "integrity": {
+          "key_id": "unnamed-tracking-official-2026-10-07-v2",
+          "sha256": "3dc654dc8591163cdd051e42af3090b6b1f191b766644303438063b716daef2d",
+          "signature": "v2:oPz1v4wtGao5vDRm8qJa0MrCLKOCF8LMX2xDDG8vM6h91eRztFd0L/ac4gMgFz0eMpR+mBPp1YQgKv0GFnR1Dw=="
+        },
+        "manifest_version": 1,
+        "name": "Unnamed Tracking PWA",
+        "permissions": [
+          {
+            "capability": {
+              "name": "frontend.pwa",
+              "version": 1
+            },
+            "rationale": "Publish public install metadata/icons and enable the host-owned root service worker. No private API responses are cached."
+          }
+        ],
+        "plugin_id": "official.pwa",
+        "pwa": {
+          "background_color": "#0f1117",
+          "icons": [
+            "pwa/icon-192.png",
+            "pwa/icon-512.png"
+          ],
+          "manifest": "pwa/manifest.webmanifest",
+          "name": "Unnamed Tracking",
+          "short_name": "Tracking",
+          "theme_color": "#0f1117"
+        },
+        "sdk_version_range": "^1.1.0",
+        "ui": {
+          "actions": [],
+          "menus": [],
+          "pages": [],
+          "settings": []
+        },
+        "version": "0.0.15"
+      },
+      "package": {
+        "filename": "official.pwa-0.0.15.utp",
+        "format": "utp-v1",
+        "size_bytes": 14124
+      },
+      "package_sha256": "e6e694890eadb1b8c2bbcbb2de0c021c399aea3d5417dd0931c5182a18ce213a",
+      "plugin_id": "official.pwa",
+      "publisher": "Unnamed Tracking Official",
+      "readme": "# Unnamed Tracking PWA\n\nThe maintained official PWA integrates the mobile repository's PWA assets with\nthe complete Unnamed Tracking web application. The plugin release version and\nthe separately reviewed mobile asset version are recorded in\n[`manifest.json`](manifest.json) and [`pwa/version.json`](pwa/version.json).\nStable 1.0.0 requires an explicit human release decision.\n\nInstall its `.utp` through Plugin Manager, review `frontend.pwa`, and enable it.\nThe permission publishes public install metadata and icons and enables the\nhost-owned root worker. It grants no account APIs, native JavaScript or arbitrary\nhost routes. Only one PWA provider may be enabled per server. The host refuses\nconflicting providers rather than selecting one silently.\n\nUse HTTPS (localhost works for development). Android Chrome and Windows\nChrome/Edge offer an install button when available. On iOS Safari, use Share →\nAdd to Home Screen. Installation requires browser support and is separate from\ninstalling the server plugin. Native Android, WebView and Windows/WinUI clients\nremain independent and unchanged.\n\nThe installed app opens the full website and uses its normal login/session/SSO.\nPasswords are never saved by this plugin. Session expiry returns to normal login.\nOffline navigation displays a neutral waiting-for-internet page, never account\ndata. Private API and authentication responses are never cached. A bounded\nexception caches only immutable, digest-addressed public theme assets.\nReconnect restores normal navigation.\n\nThe full application, sign-in/SSO redirects and neutral offline page follow\nLight, Dark or System and the last device palette, including Orange, Green and\ncustom colors. Only cosmetic color roles are cached locally; saved account\npreferences take precedence online. Browser bars follow the current background.\nThe public signed installation manifest never contains personal appearance data.\n\nUpdates replace the host worker generation and remove only owned old caches.\nThe offline page has no time expiry. Disable, permission revocation or uninstall\nwithdraws the manifest/icons and retires the worker when the browser next reaches\nthe server. Offline devices cannot learn about a server-side removal immediately.\nAn installed shortcut remains an ordinary website shortcut, with plugin settings\nguidance. Reinstallation gets a new installation/cache identity.\n\nAssets are synchronized from [Mobile-Apps/pwa](https://github.com/Unbound-Timeline-Shelf/Mobile-Apps/tree/main/pwa) using\n`tools/sync_pwa.py --mobile-root PATH --host-root PATH`; `--check` validates exact\nprovenance and a plugin release that does not precede its mobile asset version.\nThe host never executes a worker from an\nuntrusted package: reviewed worker/offline infrastructure is shipped by the host.\nMetadata colors are typed for future theme support; no mobile UI redesign is\nincluded.\n\nDevelopment previews may be unsigned and require explicit untrusted-package\nconsent. They do not receive the verified Official badge. Official publication\nrequires a separately registered official public key and protected signing secret.\nSee [signing configuration](../../docs/official-signing.md).\n",
+      "release_notes": "Update the canonical mobile PWA asset provenance and installation guidance for the repository move.",
+      "sha256": "3dc654dc8591163cdd051e42af3090b6b1f191b766644303438063b716daef2d",
+      "signing": {
+        "key_id": "unnamed-tracking-official-2026-10-07-v2",
+        "sha256": "3dc654dc8591163cdd051e42af3090b6b1f191b766644303438063b716daef2d",
+        "signature": "v2:oPz1v4wtGao5vDRm8qJa0MrCLKOCF8LMX2xDDG8vM6h91eRztFd0L/ac4gMgFz0eMpR+mBPp1YQgKv0GFnR1Dw=="
+      },
+      "tags": [
+        "pwa",
+        "official",
+        "installable",
+        "offline"
+      ],
+      "version": "0.0.15"
     }
   ],
   "version": 1
