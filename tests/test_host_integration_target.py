@@ -86,7 +86,7 @@ def test_workflow_selects_owned_host_target(tmp_path, scenario, workflow_name, j
     assert output.read_text().strip() == "ref=" + expected, result.stdout
 
 
-BOOKS_HOST_REF = "efded8aeaed4859d2da43995c8418c37c3a15458"
+BOOKS_HOST_REF = "322ea57714780dc2eac3cf87391678b6c981adee"
 
 
 @pytest.mark.parametrize(

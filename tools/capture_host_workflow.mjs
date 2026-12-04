@@ -57,9 +57,16 @@ try {
     await page.screenshot({ path: file, fullPage: true });
     captures.push({ filename, description, sha256: createHash("sha256").update(await readFile(file)).digest("hex") });
   };
-  await page.goto(origin + "/settings?section=plugins");
+  await page.goto(origin + "/settings/administration/plugins");
+  // A browser that looks American is offered the first-visit date-format dialog, which blocks every click
+  // behind it. Closing it keeps the default format; it is not part of what this capture exercises.
+  const dateOffer = page.locator("dialog.date-offer");
+  if (await dateOffer.waitFor({ state: "visible", timeout: 5000 }).then(() => true, () => false)) {
+    await dateOffer.getByRole("button", { name: "Close dialog", exact: true }).click();
+    await dateOffer.waitFor({ state: "hidden" });
+  }
   const plugin = page.locator("article.plugin").filter({ has: page.getByRole("heading", { name: /^Jellyfin Media Sync(?: \(Demo\))?$/ }) });
-  await plugin.getByText("running", { exact: true }).waitFor();
+  await plugin.getByText(/^running$/i).waitFor();
   await capture("installed-plugin.png", "Authenticated installed Jellyfin predecessor after denying a newly requested update scope.");
   const acquisitionLabel = await page.getByRole("button", { name: "Install package or URL", exact: true }).count() ? "Install package or URL" : "Install a plugin";
   await page.getByRole("button", { name: acquisitionLabel, exact: true }).click();

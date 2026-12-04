@@ -1,15 +1,15 @@
 {
   "repository": "Unbound-Timeline-Shelf/Mobile-Apps",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "source_path": "pwa",
   "sha256": {
     "manifest.webmanifest": "3c847628081be385d87a887d5df7fa7c2994e0c7a67ceba9613f77d566606a3a",
     "service-worker.js": "2ba8182aed87d897b4c5b8de8ea34d70bfcaae538c5dce825d6e33641ce1cac4",
-    "offline.html": "4e63bf271a608a1d9673e6466283eac2d47c5116d98f0c75e1795712a84dda3e",
+    "offline.html": "65887a480856add00ba0e62697e5ba5209bbca71d5c3aee04715ac3492f560f8",
     "pwa-icon.svg": "33d30871e87f333c9ccef6618c6783424481f354f6b6c09ef8dec9c0d209963a",
     "icon-192.png": "54de1241522aa6f6c1a218e409fb071cbbf63fdc7f4e77bd790a8d55c28acf51",
     "icon-512.png": "7242124f181675e97adf040c373cb46004e27f87ffb74de0fcf8ad4b29c7b6c4",
-    "version.json": "dfe3f3c8c4c0280828e526f9b64b72f625bed4ccd7989643298d5f385be470f8",
+    "version.json": "263388d38e23dab7321f13ea2c352750dbd6ceb7cf98f192de092fde4d79fc32",
     "README.md": "04e5aa1f0b06849e9b45d96b88479884a547bdf2d46108e362f7e0768d3efe79"
   }
 }
