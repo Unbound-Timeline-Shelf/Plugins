@@ -178,11 +178,11 @@ jobs:
         run: python tools/check_reference_lifecycle.py --host-root .validation/host
       # Books (C15 6.3-6.4): the Open Library plugin serves only `book`, which needs Plugin API 1.1.20 with books.
       # Its real-worker lifecycle runs alone against the same pinned M10 host commit as the plugin contract checks
-      # in test-and-build (host PR #534); the reference set above keeps the companion host. Re-pin with them.
+      # in test-and-build (host PRs #534/#535, pinned at the #535 merge commit); the reference set above keeps the companion host. Re-pin with them.
       - uses: actions/checkout@v7
         with:
           repository: Unbound-Timeline-Shelf/Unbound-Timeline-Shelf
-          ref: efded8aeaed4859d2da43995c8418c37c3a15458
+          ref: 322ea57714780dc2eac3cf87391678b6c981adee
           path: .validation/host-books
       - name: Exercise the Open Library plugin through runtime transactions on the books host
         env:
@@ -516,8 +516,8 @@ jobs:
           ref: ${{ steps.companion.outputs.ref }}
           path: .validation/host
       # Books (C15 6.3-6.5): the Atlas plugin declares `book`, which only the M10 host accepts. The two contract
-      # checks below use the host commit the book checks were written against (programme/m10-plugin-api-books, host
-      # PR #534), pinned so they do not move under this PR. Only these checks use it: the rest of the M10 stack also
+      # checks below use the host commit the book checks were written against (host PRs #534 and #535, pinned at the
+      # #535 merge commit, which carries the batched `resolve` operation), pinned so they do not move under this PR. Only these checks use it: the rest of the M10 stack also
       # changes the host's UI and PWA templates, which the lifecycle and PWA checks are not written for. Re-pin to the
       # merge commit once the host stack lands. The pin follows the plugin, not the branch name: any branch whose Atlas
       # plugin declares `book` (P8 and every branch stacked on it, or the base branch after P8 merges) gets it, and a
@@ -531,7 +531,7 @@ jobs:
           serves_books=$(python -c "import sys; sys.path[:0] = ['.', 'official/metadata-atlas']; import plugin; print('book' in plugin.DECLARATION['media_types'])")
           if [ "$serves_books" = "True" ]; then
             root=.validation/host-books
-            ref=efded8aeaed4859d2da43995c8418c37c3a15458
+            ref=322ea57714780dc2eac3cf87391678b6c981adee
           fi
           echo "root=$root" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
