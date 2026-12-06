@@ -1,5 +1,5 @@
 pytest>=8,<10
-cryptography>=50,<51
+cryptography>=50,<52
 jsonschema>=4.23,<5
 pydantic>=2,<3
 Pillow>=12,<14
