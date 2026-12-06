@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import datetime
-import json
 from pathlib import Path
 import re
 import shutil
@@ -87,51 +86,12 @@ def sync_template(
         raise ValueError("Could not find API_CONTRACT_VERSION in sdk/plugin_protocol.py")
     contract_version = match.group(1)
 
-    # 4. Update hello-world starter manifest.json and ui.json if needed
-    starter_manifest = template_root / "plugins/hello-world/manifest.json"
-    if starter_manifest.is_file():
-        manifest_data = json.loads(starter_manifest.read_text(encoding="utf-8"))
-        if manifest_data.get("api_contract_version") != contract_version:
-            has_drift = True
-            if not check:
-                manifest_data["api_contract_version"] = contract_version
-                starter_manifest.write_text(
-                    json.dumps(manifest_data, indent=2) + "\n",
-                    encoding="utf-8",
-                )
+    # 4. The hello-world starter and tests/test_v1_1_contract.py are deliberately NOT rewritten. A new plugin declares
+    # the oldest contract it needs (the starter says 1.1.0), the bundled SDK range admits every 1.1.x, and the template's
+    # own test only requires API_CONTRACT_VERSION to be on the 1.1 line. Bumping the starter to the SDK's current patch
+    # version made that test fail on every sync (the "Template tests failed after synchronization!" error).
 
-    starter_ui = template_root / "plugins/hello-world/ui.json"
-    if starter_ui.is_file():
-        ui_data = json.loads(starter_ui.read_text(encoding="utf-8"))
-        if ui_data.get("api_contract_version") != contract_version:
-            has_drift = True
-            if not check:
-                ui_data["api_contract_version"] = contract_version
-                starter_ui.write_text(
-                    json.dumps(ui_data, indent=2) + "\n",
-                    encoding="utf-8",
-                )
-
-    # 5. Update tests/test_v1_1_contract.py assertion
-    contract_test = template_root / "tests/test_v1_1_contract.py"
-    if contract_test.is_file():
-        test_content = contract_test.read_text(encoding="utf-8")
-        updated_content = re.sub(
-            r'assert manifest\["api_contract_version"\] == API_CONTRACT_VERSION == "[^"]+"',
-            f'assert manifest["api_contract_version"] == API_CONTRACT_VERSION == "{contract_version}"',
-            test_content,
-        )
-        updated_content = re.sub(
-            r'assert json\.loads\(files\["ui\.json"\]\)\["api_contract_version"\] == "[^"]+"',
-            f'assert json.loads(files["ui.json"])["api_contract_version"] == "{contract_version}"',
-            updated_content,
-        )
-        if test_content != updated_content:
-            has_drift = True
-            if not check:
-                contract_test.write_text(updated_content, encoding="utf-8")
-
-    # 6. Update docs/UPSTREAM.md
+    # 5. Update docs/UPSTREAM.md
     upstream_doc = template_root / "docs/UPSTREAM.md"
     if upstream_doc.is_file() and not check and has_drift:
         sha = get_commit_sha(ROOT)
@@ -153,7 +113,7 @@ revision `{sha}`.
             new_text = section + existing
         upstream_doc.write_text(new_text, encoding="utf-8")
 
-    # 7. Verification tests
+    # 6. Verification tests
     if not check and run_tests:
         print(f"Running pytest in {template_root}...")
         res = subprocess.run(["python3", "-m", "pytest"], cwd=template_root)
